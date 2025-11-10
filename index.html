@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<title>Nak Gambar Boleh?</title>
+<style>
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #ffb6c1, #ff69b4, #ff1493);
+    height: 100vh;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    color: white;
+    overflow: hidden;
+  }
+
+  h1 {
+    font-size: 40px;
+    text-shadow: 2px 2px 10px rgba(255, 255, 255, 0.4);
+  }
+
+  .buttons {
+    margin-top: 30px;
+  }
+
+  button {
+    font-size: 22px;
+    padding: 10px 25px;
+    margin: 10px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: transform 0.2s, background 0.3s;
+  }
+
+  #yes {
+    background: #32cd32;
+    color: white;
+  }
+
+  #yes:hover {
+    transform: scale(1.1);
+    background: #2eb82e;
+  }
+
+  #no {
+    background: #ff4040;
+    color: white;
+    position: absolute;
+  }
+
+  #message {
+    margin-top: 40px;
+    font-size: 28px;
+    font-weight: bold;
+    opacity: 0;
+    transition: opacity 0.6s ease-in-out;
+  }
+</style>
+</head>
+<body>
+
+  <h1>Nak gambar boleh? 😚</h1>
+
+  <div class="buttons">
+    <button id="yes">Ya</button>
+    <button id="no">Tak</button>
+  </div>
+
+  <div id="message">Makaciii baby pikaa 💖</div>
+
+  <script>
+    const yesBtn = document.getElementById("yes");
+    const noBtn = document.getElementById("no");
+    const message = document.getElementById("message");
+
+    yesBtn.addEventListener("click", () => {
+      message.style.opacity = 1;
+    });
+
+    noBtn.addEventListener("mouseover", () => {
+      const randomX = Math.random() * (window.innerWidth - noBtn.clientWidth);
+      const randomY = Math.random() * (window.innerHeight - noBtn.clientHeight);
+      noBtn.style.left = `${randomX}px`;
+      noBtn.style.top = `${randomY}px`;
+    });
+  </script>
+
+</body>
+</html>
